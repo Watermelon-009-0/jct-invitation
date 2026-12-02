@@ -40,20 +40,13 @@ body.loading{overflow:hidden;height:100vh}
   100%{transform:translate3d(var(--dx),105vh,0);opacity:0}
 }
 
-/* =========== LOADER =========== */
-#loader{position:fixed;inset:0;z-index:50;background:var(--wine);display:grid;place-items:center;transition:opacity 1s ease,visibility 1s}
-#loader.hide{opacity:0;visibility:hidden}
-#loader .in{text-align:center}
-#loader .mark{font-family:var(--serif);font-size:42px;letter-spacing:.45em;padding-left:.45em;color:var(--cream);opacity:0;animation:fade 1s .2s forwards}
-#loader .star{width:26px;height:26px;margin:0 auto 14px;color:var(--gold);opacity:0;animation:fade 1s forwards, spin 6s linear infinite}
-#loader .line{height:1px;width:0;margin:16px auto 0;background:var(--gold);animation:grow 1.2s .5s ease forwards}
 @keyframes fade{to{opacity:1}}
 @keyframes grow{to{width:150px}}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 /* =========== HERO CARD =========== */
 .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;
-  text-align:center;padding:84px 28px 0;overflow:hidden;
+  text-align:center;padding:104px 28px 0;overflow:hidden;
   background:radial-gradient(120% 70% at 50% 25%, var(--wine-3) 0%, var(--wine-2) 35%, var(--wine) 75%)}
 .frame{position:absolute;inset:18px 18px 0 18px;border:1px solid rgba(243,230,208,.55);border-bottom:0;pointer-events:none;z-index:2;clip-path:inset(0 50% 100% 50%)}
 .go .frame{animation:frameIn 1.8s ease forwards}
@@ -172,9 +165,82 @@ footer{background:var(--wine);text-align:center;padding:46px 24px 54px;border-to
 footer .script{font-size:54px;margin:0}
 footer p{font-family:var(--serif);font-size:13px;letter-spacing:.3em;text-transform:uppercase;opacity:.75;margin-top:6px}
 
+/* =========== FUN LAYER =========== */
+/* gift box intro */
+#gift{position:fixed;inset:0;z-index:50;display:grid;place-items:center;text-align:center;cursor:pointer;
+  background:radial-gradient(90% 60% at 50% 45%, var(--wine-3), var(--wine) 70%);transition:opacity .8s .7s ease,visibility .8s .7s}
+#gift.open{opacity:0;visibility:hidden}
+.box{position:relative;width:170px;height:170px;margin:0 auto;animation:wobble 2.4s ease-in-out infinite}
+#gift.open .box{animation:none}
+.box .body{position:absolute;bottom:0;left:12px;right:12px;height:118px;border-radius:6px;background-color:var(--cream);
+  background-image:linear-gradient(90deg,transparent 43%,var(--wine-3) 43% 57%,transparent 57%);box-shadow:inset 0 -14px 20px -12px rgba(74,5,7,.35)}
+.box .lid{position:absolute;top:22px;left:0;right:0;height:38px;border-radius:6px;z-index:2;background-color:var(--cream-2);
+  background-image:linear-gradient(90deg,transparent 43%,var(--wine-3) 43% 57%,transparent 57%);
+  box-shadow:0 8px 12px -8px rgba(0,0,0,.45);transition:transform 1s cubic-bezier(.25,1.3,.5,1)}
+#gift.open .lid{transform:translate(60px,-260px) rotate(40deg)}
+.box .bow{position:absolute;left:50%;top:-30px;width:0;height:0}
+.box .bow i{position:absolute;top:0;width:44px;height:32px;border:7px solid var(--gold);border-radius:50%}
+.box .bow i:first-child{right:-2px;transform:rotate(-28deg)}
+.box .bow i:last-child{left:-2px;transform:rotate(28deg)}
+.box .bow b{position:absolute;left:-9px;top:20px;width:18px;height:16px;border-radius:5px;background:var(--gold-2)}
+.box .glow{position:absolute;left:50%;top:60px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#fff6dc;
+  box-shadow:0 0 60px 40px rgba(255,236,190,.0);transition:box-shadow .8s ease;z-index:1}
+#gift.open .glow{box-shadow:0 0 120px 110px rgba(255,236,190,.75)}
+.gift-tap{margin-top:34px;font-family:var(--serif);font-size:15px;letter-spacing:.28em;text-transform:uppercase;color:var(--cream);animation:blink 1.6s ease-in-out infinite}
+.gift-brand{font-family:var(--serif);font-size:13px;letter-spacing:.5em;padding-left:.5em;color:var(--gold-2);margin-bottom:40px}
+#gift.open .gift-tap,#gift.open .gift-brand{opacity:0;transition:opacity .3s}
+@keyframes wobble{0%,100%{transform:rotate(0) translateY(0)}10%{transform:rotate(-6deg) translateY(-6px)}20%{transform:rotate(6deg) translateY(-10px)}
+  30%{transform:rotate(-4deg) translateY(-4px)}40%{transform:rotate(0) translateY(0)}}
+@keyframes blink{50%{opacity:.35}}
+
+/* confetti canvas */
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+
+/* garland lights across top */
+.garland{position:absolute;top:0;left:0;width:100%;height:80px;z-index:4;pointer-events:none}
+.garland .bulb{animation:bulb 1.4s ease-in-out infinite alternate}
+@keyframes bulb{from{opacity:.35}to{opacity:1}}
+
+/* swinging baubles */
+.bauble{position:absolute;top:0;width:1.5px;height:var(--len);background:rgba(230,201,135,.75);transform-origin:50% 0;z-index:4;
+  animation:swing var(--t,3s) ease-in-out infinite alternate;animation-delay:var(--d,0s)}
+.bauble::after{content:"";position:absolute;top:100%;left:50%;width:var(--s,26px);height:var(--s,26px);margin-left:calc(var(--s,26px)/-2);border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff6dc 0 8%,var(--c,var(--gold)) 40%,var(--c2,#7d5d22) 100%);box-shadow:0 6px 14px rgba(0,0,0,.35)}
+.bauble::before{content:"";position:absolute;top:calc(100% - 4px);left:50%;width:8px;height:6px;margin-left:-4px;background:var(--gold-2);border-radius:2px;z-index:1}
+@keyframes swing{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+
+/* bouncing letters */
+.wave span{display:inline-block}
+.go .wave span{animation:hop 2.6s ease-in-out infinite;animation-delay:calc(2.4s + var(--i) * .09s)}
+@keyframes hop{0%,55%,100%{transform:translateY(0)}20%{transform:translateY(-12px) rotate(-3deg)}35%{transform:translateY(2px)}}
+
+/* coffee cup */
+.cup{display:inline-block;width:34px;height:34px;vertical-align:-6px;margin-left:10px}
+.cup .steam{fill:none;stroke:var(--cream);stroke-width:1.4;stroke-linecap:round;opacity:0;animation:steam 2.6s ease-in-out infinite}
+.cup .steam:nth-of-type(2){animation-delay:.8s}.cup .steam:nth-of-type(3){animation-delay:1.6s}
+@keyframes steam{0%{opacity:0;transform:translateY(4px)}40%{opacity:.9}100%{opacity:0;transform:translateY(-8px)}}
+
+/* trees sway */
+.sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 3.6s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+
+/* countdown flip */
+.cd b.flip{animation:flip .55s cubic-bezier(.3,1.5,.5,1)}
+@keyframes flip{from{transform:rotateX(90deg) scale(.8);opacity:.2}to{transform:none;opacity:1}}
+
+/* photo floats */
+.photo.in .img{animation:float 5s ease-in-out infinite alternate}
+@keyframes float{to{transform:translateY(-8px)}}
+
+/* playful buttons */
+.choice input:checked + label{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{transform:scale(.9)}100%{transform:scale(1)}}
+.btn:active{transform:scale(.97)}
+.btn{transition:transform .15s}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .up,.rv{opacity:1;transform:none}.tree-g{transform:none}.frame{clip-path:none}#snow{display:none}
+  #fx{display:none}.up,.rv{opacity:1;transform:none}.tree-g{transform:none}.frame{clip-path:none}#snow{display:none}
 }
 </style>
 </head>
@@ -182,21 +248,31 @@ footer p{font-family:var(--serif);font-size:13px;letter-spacing:.3em;text-transf
 
 <div id="snow" aria-hidden="true"></div>
 
-<!-- LOADER -->
-<div id="loader" aria-hidden="true">
-  <div class="in">
-    <svg class="star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
-    <div class="mark">JCT</div>
-    <div class="line"></div>
+<!-- GIFT INTRO -->
+<div id="gift" role="button" tabindex="0" aria-label="Открыть приглашение">
+  <div>
+    <div class="gift-brand">JCT</div>
+    <div class="box">
+      <div class="glow"></div>
+      <div class="lid"><div class="bow"><i></i><i></i><b></b></div></div>
+      <div class="body"></div>
+    </div>
+    <div class="gift-tap">Откройте подарок</div>
   </div>
 </div>
+<canvas id="fx" aria-hidden="true"></canvas>
 
 <!-- HERO -->
 <header class="hero">
   <div class="frame"></div>
+  <svg class="garland" viewBox="0 0 400 80" preserveAspectRatio="none" aria-hidden="true" id="garland"></svg>
+  <div class="bauble" style="left:7%;--len:52px;--t:2.6s;--s:24px" aria-hidden="true"></div>
+  <div class="bauble" style="left:16%;--len:28px;--t:3.1s;--d:-.8s;--s:18px;--c:#b3202a;--c2:#5a0508" aria-hidden="true"></div>
+  <div class="bauble" style="left:84%;--len:34px;--t:2.9s;--d:-1.4s;--s:20px;--c:#f3e6d0;--c2:#b39a74" aria-hidden="true"></div>
+  <div class="bauble" style="left:93%;--len:58px;--t:3.4s;--d:-.4s;--s:26px" aria-hidden="true"></div>
   <div class="invited up d1">Приглашаем на</div>
   <div class="script up">Новогодний</div>
-  <div class="big-serif up d3">завтрак</div>
+  <div class="big-serif wave up d3" id="wave">завтрак</div>
   <p class="intro up d4">Дорогие коллеги! Давайте вместе встретим утро, подведём итоги года и отметим всё, что мы сделали командой.</p>
   <div class="year up d5" id="year">2026</div>
   <div class="daterow up d5">
@@ -204,7 +280,10 @@ footer p{font-family:var(--serif);font-size:13px;letter-spacing:.3em;text-transf
     <div class="day" id="day">26</div>
     <div id="wday">Сб</div>
   </div>
-  <div class="at up d6">в 8:30</div>
+  <div class="at up d6">в 8:30<svg class="cup" viewBox="0 0 34 34" aria-hidden="true">
+    <path class="steam" d="M12 12 q-3 -4 0 -7 q3 -3 0 -6"/><path class="steam" d="M17 12 q-3 -4 0 -7 q3 -3 0 -6"/><path class="steam" d="M22 12 q-3 -4 0 -7 q3 -3 0 -6"/>
+    <path d="M6 15 h22 v6 a8 8 0 0 1 -8 8 h-6 a8 8 0 0 1 -8 -8z" fill="#f3e6d0"/><path d="M28 17 h2 a3 3 0 0 1 0 6 h-2" fill="none" stroke="#f3e6d0" stroke-width="2"/>
+    <path d="M4 31 h26" stroke="#e6c987" stroke-width="1.6" stroke-linecap="round"/></svg></div>
   <div class="host up d7">Hilton Tashkent City · <i>команда JCT</i></div>
 
   <div class="forest" aria-hidden="true">
@@ -334,10 +413,11 @@ const tick = () => {
   const diff = ev - Date.now();
   if (diff <= 0){ cdSec.style.display = 'none'; return; }
   const s = Math.floor(diff/1000);
-  cdD.textContent = Math.floor(s/86400);
-  cdH.textContent = String(Math.floor(s%86400/3600)).padStart(2,'0');
-  cdM.textContent = String(Math.floor(s%3600/60)).padStart(2,'0');
-  cdS.textContent = String(s%60).padStart(2,'0');
+  const set = (el, v) => { if (el.textContent !== v){ el.textContent = v; el.classList.remove('flip'); void el.offsetWidth; el.classList.add('flip'); } };
+  set(cdD, String(Math.floor(s/86400)));
+  set(cdH, String(Math.floor(s%86400/3600)).padStart(2,'0'));
+  set(cdM, String(Math.floor(s%3600/60)).padStart(2,'0'));
+  set(cdS, String(s%60).padStart(2,'0'));
 };
 tick(); setInterval(tick, 1000);
 
@@ -356,7 +436,7 @@ const tree = (x, base, h, w, delay) => {
     }
   }
   p += `<path d="M${x} ${base-h-9} l2.2 6 6 .4 -4.7 3.8 1.6 6 -5.1-3.4 -5.1 3.4 1.6-6 -4.7-3.8 6-.4z" fill="#e6c987" class="twinkle"/>`;
-  return `<g class="tree-g" style="transform-box:fill-box;animation-delay:${delay}s">${p}</g>`;
+  return `<g class="tree-g" style="transform-box:fill-box;animation-delay:${delay}s"><g class="sway" style="animation-delay:${(-Math.random()*3).toFixed(2)}s">${p}</g></g>`;
 };
 let svg = '';
 svg += tree(52, 170, 120, 78, 1.0);
@@ -395,16 +475,74 @@ const ll = CONFIG.lon + ',' + CONFIG.lat;
 document.getElementById('mapFrame').src = 'https://yandex.ru/map-widget/v1/?ll=' + ll + '&z=16&pt=' + ll + ',pm2rdl&lang=ru_RU';
 document.getElementById('mapLink').href = 'https://yandex.uz/maps/?text=' + encodeURIComponent(CONFIG.mapSearch) + '&ll=' + ll + '&z=16';
 
-/* ---------- loader ---------- */
-let started = false;
-const start = () => {
-  if (started) return; started = true;
-  document.getElementById('loader').classList.add('hide');
-  document.body.classList.remove('loading');
-  document.body.classList.add('go');
+/* ---------- confetti ---------- */
+const cv = document.getElementById('fx'), cx = cv.getContext('2d');
+let parts = [], running = false;
+const size = () => { cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; };
+size(); addEventListener('resize', size);
+const COLORS = ['#e6c987','#c9a45c','#f3e6d0','#ffffff','#b3202a','#7a1216'];
+const burst = (x, y, n = 120, power = 1) => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for (let i = 0; i < n; i++){
+    const a = Math.random() * Math.PI * 2, v = (2 + Math.random() * 7) * power;
+    parts.push({x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 4 * power, r: Math.random() * 6.28, vr: (Math.random() - .5) * .3,
+      w: 5 + Math.random() * 6, h: 3 + Math.random() * 5, c: COLORS[i % COLORS.length], life: 120 + Math.random() * 60, round: Math.random() < .3});
+  }
+  if (!running){ running = true; requestAnimationFrame(loop); }
 };
-window.addEventListener('load', () => setTimeout(start, 1500));
-setTimeout(start, 5000); // never stay stuck on the loader
+const loop = () => {
+  const d = devicePixelRatio;
+  cx.clearRect(0, 0, cv.width, cv.height);
+  parts = parts.filter(p => p.life > 0 && p.y < innerHeight + 40);
+  for (const p of parts){
+    p.vy += .18; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.life--;
+    cx.save(); cx.translate(p.x * d, p.y * d); cx.rotate(p.r); cx.globalAlpha = Math.min(1, p.life / 40);
+    cx.fillStyle = p.c;
+    if (p.round){ cx.beginPath(); cx.arc(0, 0, p.h * d / 2, 0, 6.28); cx.fill(); }
+    else cx.fillRect(-p.w * d / 2, -p.h * d / 2, p.w * d, p.h * d * Math.abs(Math.cos(p.r * 2)) + 1);
+    cx.restore();
+  }
+  if (parts.length) requestAnimationFrame(loop); else { running = false; cx.clearRect(0, 0, cv.width, cv.height); }
+};
+
+/* ---------- gift box opening ---------- */
+const gift = document.getElementById('gift');
+let opened = false;
+const openGift = () => {
+  if (opened) return; opened = true;
+  gift.classList.add('open');
+  const r = gift.querySelector('.box').getBoundingClientRect();
+  setTimeout(() => burst(r.left + r.width / 2, r.top + 40, 160, 1.2), 250);
+  setTimeout(() => { burst(innerWidth * .15, innerHeight * .2, 50, .8); burst(innerWidth * .85, innerHeight * .2, 50, .8); }, 900);
+  setTimeout(() => { document.body.classList.remove('loading'); document.body.classList.add('go'); }, 900);
+};
+gift.addEventListener('click', openGift);
+gift.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openGift(); } });
+
+/* tap anywhere = small sparkle burst */
+document.addEventListener('pointerdown', e => {
+  if (!opened || e.target.closest('input,button,label,a,iframe')) return;
+  burst(e.clientX, e.clientY, 18, .5);
+});
+
+/* ---------- bouncing letters ---------- */
+const wave = document.getElementById('wave');
+wave.innerHTML = [...wave.textContent].map((ch, i) => `<span style="--i:${i}">${ch}</span>`).join('');
+
+/* ---------- garland ---------- */
+{
+  const g = document.getElementById('garland');
+  const d = 'M-10 6 Q 50 52 110 10 Q 160 46 200 12 Q 240 46 290 10 Q 350 52 410 6';
+  g.innerHTML = `<path d="${d}" fill="none" stroke="rgba(230,201,135,.6)" stroke-width="1"/>`;
+  const path = g.querySelector('path'), L = path.getTotalLength();
+  const cols = ['#ffd77a','#f3e6d0','#ff6b6b','#ffd77a','#fff6dc'];
+  let b = '';
+  for (let i = 1; i < 26; i++){
+    const pt = path.getPointAtLength(L * i / 26);
+    b += `<circle class="bulb" cx="${pt.x.toFixed(1)}" cy="${(pt.y + 3).toFixed(1)}" r="2.6" fill="${cols[i % 5]}" style="animation-delay:${(i % 3) * .45}s;filter:drop-shadow(0 0 3px ${cols[i % 5]})"/>`;
+  }
+  g.insertAdjacentHTML('beforeend', b);
+}
 
 /* ---------- reveal on scroll ---------- */
 const io = new IntersectionObserver(es => es.forEach(e => {
@@ -460,6 +598,7 @@ form.addEventListener('submit', async e => {
       ? 'Ждём вас 26 декабря в 8:30 в Hilton Tashkent City.'
       : 'Жаль, что не получится. Спасибо, что предупредили!';
     document.getElementById('thanks').classList.add('show');
+    if (yes){ const r = btn.getBoundingClientRect(); burst(innerWidth / 2, Math.max(80, r.top - 60), 180, 1.1); }
   } catch (err) {
     btn.disabled = false; sendTxt.textContent = 'Ошибка — попробовать ещё раз';
   }
