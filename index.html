@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JCT — Бизнес-завтрак</title>
+<meta name="description" content="Joy Consult Textile приглашает на бизнес-завтрак. Hilton Tashkent City, 8:30.">
+<meta name="theme-color" content="#6b6b55">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+/* ============ BRAND (Joy Consult Textile) ============ */
+:root{
+  --olive:#6b6b55;
+  --olive-d:#585844;
+  --paper:#f4f2ee;
+  --white:#ffffff;
+  --ink:#1f1f1f;
+  --grey:#8a8a85;
+  --line:#d9d5cc;
+  --serif:'Cormorant Garamond', 'Times New Roman', serif;
+  --sans:'Montserrat', system-ui, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.loading{overflow:hidden;height:100vh}
+
+/* linen texture */
+.linen{
+  background-color:var(--paper);
+  background-image:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.022) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(0,0,0,.018) 0 1px, transparent 1px 3px);
+}
+.olive{
+  background-color:var(--olive);color:#f1efe6;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.03) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(0,0,0,.04) 0 1px, transparent 1px 3px);
+}
+
+/* ============ LOADER ============ */
+#loader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--paper);
+  transition:opacity .9s ease, visibility .9s}
+#loader.hide{opacity:0;visibility:hidden}
+#loader .mark{font-family:var(--serif);font-size:44px;letter-spacing:.5em;padding-left:.5em;color:var(--ink);
+  opacity:0;animation:fadeIn 1s .2s ease forwards}
+#loader .stitch{display:block;width:160px;height:2px;margin:18px auto 0;overflow:visible}
+#loader .stitch line{stroke:var(--olive);stroke-width:1.5;stroke-dasharray:6 5}
+#loader .stitch .mask{stroke:var(--paper);stroke-width:4;stroke-dasharray:160;stroke-dashoffset:0;animation:unmask 1.2s .5s ease forwards}
+@keyframes unmask{to{stroke-dashoffset:-160}}
+@keyframes fadeIn{to{opacity:1}}
+
+/* ============ HERO ============ */
+.hero{min-height:100vh;min-height:100svh;position:relative;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;padding:80px 26px 110px;overflow:hidden}
+.hero .city{font-size:11px;letter-spacing:.45em;text-transform:uppercase;opacity:.85}
+.hero .brand{font-family:var(--serif);font-weight:400;text-transform:uppercase;
+  font-size:clamp(30px,8.4vw,58px);letter-spacing:.08em;margin:14px 0 22px;line-height:1.1}
+.hero .values{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;line-height:2;opacity:.85}
+.hero .tagline{font-family:var(--serif);font-style:italic;font-size:17px;margin-top:18px;opacity:.85}
+.hero .event{margin-top:64px}
+.hero .event .slash{font-style:italic;font-weight:600;font-size:13px;letter-spacing:.2em;text-transform:uppercase}
+.hero .event h1{font-family:var(--sans);font-weight:300;font-size:clamp(30px,8vw,46px);letter-spacing:.02em;margin-top:12px;line-height:1.15}
+.hero .event .when{display:inline-block;margin-top:22px;padding:11px 22px;border-radius:30px;
+  background:rgba(255,255,255,.14);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  font-size:12px;letter-spacing:.14em;text-transform:uppercase;line-height:1.8}
+
+/* animated thread with needle */
+.thread{position:absolute;left:0;right:0;bottom:0;width:100%;height:120px;pointer-events:none}
+.thread path{fill:none;stroke:#f1efe6;stroke-width:1.2;opacity:.55;stroke-dasharray:1400;stroke-dashoffset:1400}
+.go .thread path{animation:draw 3.2s 1s cubic-bezier(.5,0,.2,1) forwards}
+.needle{offset-path:path("M-30 70 C 80 20, 140 110, 220 70 S 360 20, 430 70");offset-rotate:auto;
+  position:absolute;left:0;top:0;width:34px;height:4px;opacity:0}
+.go .needle{animation:sew 3.2s 1s cubic-bezier(.5,0,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes sew{0%{offset-distance:0%;opacity:1}95%{opacity:1}100%{offset-distance:100%;opacity:0}}
+
+/* hero stagger */
+.up{opacity:0;transform:translateY(22px);filter:blur(4px)}
+.go .up{animation:up 1.3s cubic-bezier(.2,.7,.2,1) forwards}
+.go .up.d1{animation-delay:.15s}.go .up.d2{animation-delay:.35s}.go .up.d3{animation-delay:.6s}
+.go .up.d4{animation-delay:.85s}.go .up.d5{animation-delay:1.15s}.go .up.d6{animation-delay:1.4s}
+@keyframes up{to{opacity:1;transform:none;filter:none}}
+.go .brand.up{animation-name:upTrack}
+@keyframes upTrack{from{opacity:0;letter-spacing:.3em;filter:blur(6px)}to{opacity:1;letter-spacing:.08em;filter:none}}
+
+.scroll-cue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);width:1px;height:46px;background:rgba(255,255,255,.25);overflow:hidden}
+.scroll-cue::after{content:"";position:absolute;left:0;top:-46px;width:1px;height:46px;background:#fff;animation:cue 2.2s ease-in-out infinite}
+@keyframes cue{to{top:46px}}
+
+/* ============ SECTIONS ============ */
+section{padding:92px 24px;position:relative;overflow:hidden}
+.wrap{max-width:540px;margin:0 auto}
+.slash-title{font-weight:600;font-style:italic;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
+.slash-title.center{text-align:center}
+h2{font-weight:300;font-size:clamp(28px,7.4vw,40px);line-height:1.2;margin-top:14px}
+h2 b{font-weight:600}
+.muted{color:var(--grey)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity 1s ease, transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.12s}.rv.d2{transition-delay:.24s}.rv.d3{transition-delay:.36s}
+
+/* soft drifting fabric background */
+.fabric{position:absolute;inset:-20%;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(40% 30% at 20% 30%, rgba(107,107,85,.10), transparent 70%),
+    radial-gradient(35% 40% at 80% 70%, rgba(180,170,150,.18), transparent 70%),
+    radial-gradient(30% 25% at 60% 20%, rgba(255,255,255,.8), transparent 70%);
+  animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(4%,-3%) rotate(3deg) scale(1.05)}}
+section > .wrap{position:relative;z-index:1}
+
+/* stitched woven label (like JCT posts) */
+.label-card{position:relative;background:#fbfaf7;margin:0 auto;max-width:440px;padding:46px 34px 40px;
+  box-shadow:0 1px 0 rgba(0,0,0,.04), 0 26px 50px -28px rgba(0,0,0,.28);
+  background-image:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.03) 0 1px, transparent 1px 2px),
+    repeating-linear-gradient(90deg, rgba(0,0,0,.025) 0 1px, transparent 1px 2px);
+}
+.label-card svg.stitches{position:absolute;inset:10px;width:calc(100% - 20px);height:calc(100% - 20px);overflow:visible;pointer-events:none}
+.label-card svg.stitches rect{fill:none;stroke:#9c9a8f;stroke-width:1.3;stroke-dasharray:7 5}
+.label-card svg.stitches rect.cover{stroke:#fbfaf7;stroke-width:4;stroke-dasharray:var(--len) var(--len);stroke-dashoffset:0;transition:stroke-dashoffset 2.6s cubic-bezier(.5,0,.2,1)}
+.label-card.in svg.stitches rect.cover{stroke-dashoffset:calc(var(--len) * -1)}
+.label-card .small{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
+.label-card .big{font-weight:600;font-style:italic;font-size:15px;letter-spacing:.06em;text-transform:uppercase;margin-top:6px}
+.label-card p.body{font-size:14.5px;line-height:1.8;margin-top:24px;color:#3b3b38}
+.label-card p.body b{font-weight:600}
+.label-card .sign{font-family:var(--serif);font-style:italic;font-size:18px;margin-top:22px;color:var(--olive-d)}
+
+/* details */
+.details{display:grid;grid-template-columns:repeat(3,1fr);margin-top:44px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.details div{padding:24px 6px;text-align:center}
+.details div + div{border-left:1px solid var(--line)}
+.details .k{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--grey)}
+.details .v{font-family:var(--serif);font-size:30px;margin-top:8px;line-height:1}
+.details .v.sm{font-family:var(--sans);font-size:13px;font-weight:500;line-height:1.35;margin-top:10px}
+
+/* countdown */
+.countdown{display:flex;justify-content:center;gap:8px;margin-top:34px}
+.cd{min-width:70px;padding:14px 4px;border-radius:14px;text-align:center;
+  background:rgba(255,255,255,.65);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:0 10px 30px -18px rgba(0,0,0,.25)}
+.cd b{display:block;font-weight:300;font-size:28px}
+.cd span{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--grey)}
+
+/* photo-like band with frosted card */
+.mood{min-height:420px;display:flex;align-items:center;justify-content:center;
+  background:
+    linear-gradient(115deg, #e9e5dd 0%, #d8d2c6 30%, #efebe4 48%, #cfc8ba 66%, #e7e2d9 100%);
+  background-size:300% 100%;animation:folds 16s ease-in-out infinite alternate}
+.mood::before{content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(100deg, rgba(255,255,255,0) 0 40px, rgba(255,255,255,.35) 60px, rgba(0,0,0,.04) 90px, rgba(255,255,255,0) 120px);
+  animation:folds2 12s ease-in-out infinite alternate}
+@keyframes folds{to{background-position:100% 0}}
+@keyframes folds2{to{transform:translateX(-60px)}}
+.glass{position:relative;z-index:1;max-width:360px;padding:30px 28px;border-radius:22px;
+  background:rgba(255,255,255,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:0 20px 50px -25px rgba(0,0,0,.3)}
+.glass .q{font-size:13.5px;font-style:italic;line-height:1.7;margin-top:14px;color:#3b3b38}
+.glass .values{margin-top:18px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--olive-d);line-height:2}
+
+/* ============ RSVP ============ */
+.form-card{margin-top:34px;padding:34px 24px 30px;border-radius:22px;background:#fff;
+  box-shadow:0 30px 60px -32px rgba(0,0,0,.3)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;border-radius:40px;background:#efede8;margin-bottom:28px;position:relative}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{position:relative;z-index:1;text-align:center;padding:14px 6px;border-radius:40px;cursor:pointer;
+  font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--grey);transition:color .35s}
+.seg .pill{position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 8px);border-radius:40px;background:var(--ink);
+  transition:transform .45s cubic-bezier(.5,0,.2,1)}
+.seg input:checked + label{color:#fff}
+.seg.no .pill{transform:translateX(calc(100% + 6px))}
+.seg input:focus-visible + label{outline:2px solid var(--olive);outline-offset:2px}
+.field{margin-bottom:22px}
+.field label{display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--grey);margin-bottom:6px}
+.field input{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;padding:10px 0;
+  font-family:var(--sans);font-size:17px;font-weight:400;color:var(--ink);outline:none;border-radius:0;transition:border-color .3s}
+.field input:focus{border-bottom-color:var(--ink)}
+.field .err{display:none;font-size:12px;color:#a2463a;margin-top:6px}
+.field.bad .err{display:block}
+.field.bad input{border-bottom-color:#a2463a}
+.btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:18px;border:0;border-radius:40px;margin-top:8px;cursor:pointer;
+  background:var(--olive);color:#fff;font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;transition:background .3s}
+.btn:hover{background:var(--olive-d)}
+.btn .arr{display:inline-block;width:26px;height:1px;background:#fff;position:relative;transition:width .3s}
+.btn .arr::after{content:"";position:absolute;right:0;top:-3px;width:7px;height:7px;border-top:1px solid #fff;border-right:1px solid #fff;transform:rotate(45deg)}
+.btn:hover .arr{width:36px}
+.btn:disabled{opacity:.6;cursor:wait}
+.thanks{display:none;text-align:center;padding:16px 0 6px}
+.thanks.show{display:block;animation:up .9s ease forwards}
+.thanks svg{width:64px;height:64px;margin-bottom:16px}
+.thanks svg path{stroke-dasharray:60;stroke-dashoffset:60}
+.thanks.show svg path{animation:draw 1s .3s ease forwards}
+.thanks h3{font-weight:300;font-size:26px}
+.thanks p{font-size:14px;color:var(--grey);margin-top:8px;line-height:1.6}
+
+/* ============ MAP ============ */
+.map-sec{padding-bottom:0}
+.addr{font-size:15px;line-height:1.7;margin-top:14px}
+.map-link{display:inline-flex;align-items:center;gap:10px;margin-top:18px;color:var(--ink);text-decoration:none;
+  font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:4px}
+.map{margin-top:34px;height:420px;position:relative}
+.map iframe{width:100%;height:100%;border:0;display:block;filter:grayscale(.85) contrast(1.02)}
+footer{text-align:center;padding:54px 24px 60px}
+footer .city{font-size:10px;letter-spacing:.45em;text-transform:uppercase;opacity:.8}
+footer .brand{font-family:var(--serif);text-transform:uppercase;font-size:24px;letter-spacing:.1em;margin:10px 0 14px}
+footer .tagline{font-family:var(--serif);font-style:italic;font-size:15px;opacity:.8}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .up,.rv{opacity:1;transform:none;filter:none}
+  .thread path{stroke-dashoffset:0}
+}
+</style>
+</head>
+<body class="loading">
+
+<!-- ===== LOADER ===== -->
+<div id="loader" aria-hidden="true">
+  <div>
+    <div class="mark">JCT</div>
+    <svg class="stitch" viewBox="0 0 160 2"><line x1="0" y1="1" x2="160" y2="1"/><line class="mask" x1="0" y1="1" x2="160" y2="1"/></svg>
+  </div>
+</div>
+
+<!-- ===== HERO ===== -->
+<header class="hero olive">
+  <div class="city up d1">Ташкент</div>
+  <div class="brand up d2">Joy Consult Textile</div>
+  <div class="values up d3">· системность · прозрачность ·<br>· предсказуемый результат ·</div>
+  <div class="tagline up d4">создано с вниманием к людям и деталям</div>
+
+  <div class="event">
+    <div class="slash up d5">// Приглашение</div>
+    <h1 class="up d5">Бизнес-завтрак<br>с JCT</h1>
+    <div class="when up d6" id="heroWhen">8:30 · Hilton Tashkent City</div>
+  </div>
+
+  <svg class="thread" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M-30 70 C 80 20, 140 110, 220 70 S 360 20, 430 70"/>
+  </svg>
+  <div class="scroll-cue" aria-hidden="true"></div>
+</header>
+
+<!-- ===== INVITATION LABEL ===== -->
+<section class="linen">
+  <div class="fabric"></div>
+  <div class="wrap">
+    <div class="label-card rv" id="labelCard">
+      <svg class="stitches" aria-hidden="true"><rect x="0" y="0" width="100%" height="100%"/><rect class="cover" x="0" y="0" width="100%" height="100%"/></svg>
+      <div class="small">Уважаемый партнёр</div>
+      <div class="big">— приглашаем вас на завтрак</div>
+      <p class="body">
+        Команда <b>Joy Consult Textile</b> будет рада видеть вас на утреннем бизнес-завтраке.
+        Неформальная встреча, чашка кофе и разговор о <b>производстве, брендах</b> и том,
+        как создавать коллекции системно и с предсказуемым результатом.
+      </p>
+      <div class="sign">С уважением, команда JCT</div>
+    </div>
+
+    <div class="details">
+      <div class="rv"><div class="k">Дата</div><div class="v" id="dDate">—</div></div>
+      <div class="rv d1"><div class="k">Начало</div><div class="v">8:30</div></div>
+      <div class="rv d2"><div class="k">Место</div><div class="v sm">Hilton<br>Tashkent City</div></div>
+    </div>
+
+    <div class="countdown rv" id="countdown" hidden>
+      <div class="cd"><b id="cdD">0</b><span>дней</span></div>
+      <div class="cd"><b id="cdH">0</b><span>часов</span></div>
+      <div class="cd"><b id="cdM">0</b><span>минут</span></div>
+      <div class="cd"><b id="cdS">0</b><span>секунд</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MOOD / FROSTED CARD ===== -->
+<section class="mood">
+  <div class="glass rv">
+    <div class="slash-title">// Формат встречи</div>
+    <p class="q">Утро в кругу партнёров и клиентов: знакомство, обмен опытом и живой разговор о текстиле — от идеи до готовой коллекции.</p>
+    <div class="values">Завтрак · Нетворкинг · Диалог</div>
+  </div>
+</section>
+
+<!-- ===== RSVP ===== -->
+<section class="linen" id="rsvp">
+  <div class="wrap">
+    <div class="slash-title center rv">// Регистрация</div>
+    <h2 class="rv d1" style="text-align:center">Подтвердите<br><b>ваше участие</b></h2>
+
+    <div class="form-card rv d2">
+      <form id="form" novalidate>
+        <div class="seg" id="seg" role="radiogroup" aria-label="Участие">
+          <div class="pill"></div>
+          <input type="radio" name="attend" id="yes" value="yes" checked>
+          <label for="yes">Я приду</label>
+          <input type="radio" name="attend" id="no" value="no">
+          <label for="no">Не смогу</label>
+        </div>
+        <div class="field" id="fName">
+          <label for="name">Имя и фамилия</label>
+          <input id="name" name="name" type="text" autocomplete="name" placeholder="Ваше имя">
+          <div class="err">Пожалуйста, укажите имя</div>
+        </div>
+        <div class="field" id="fPhone">
+          <label for="phone">Телефон</label>
+          <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+998 __ ___ __ __">
+          <div class="err">Пожалуйста, укажите номер телефона</div>
+        </div>
+        <button class="btn" id="send" type="submit"><span id="sendTxt">Отправить</span><span class="arr"></span></button>
+      </form>
+      <div class="thanks" id="thanks">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="#6b6b55" stroke-width="1.2"/><path d="M20 33 l8 8 l16 -18" fill="none" stroke="#1f1f1f" stroke-width="1.8"/></svg>
+        <h3 id="tTitle">Спасибо!</h3>
+        <p id="tText">Ждём вас на завтраке.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MAP ===== -->
+<section class="linen map-sec">
+  <div class="wrap" style="text-align:center">
+    <div class="slash-title rv">// Место проведения</div>
+    <h2 class="rv d1">Hilton <b>Tashkent City</b></h2>
+    <p class="addr muted rv d2">ул. Ислама Каримова, 2<br>Tashkent City, Ташкент</p>
+    <a class="map-link rv d3" id="mapLink" target="_blank" rel="noopener">Открыть в Яндекс Картах →</a>
+  </div>
+  <div class="map rv">
+    <iframe id="mapFrame" title="Hilton Tashkent City — Яндекс Карты" loading="lazy" allowfullscreen></iframe>
+  </div>
+</section>
+
+<footer class="olive">
+  <div class="city">Ташкент</div>
+  <div class="brand">Joy Consult Textile</div>
+  <div class="tagline">создано с вниманием к людям и деталям</div>
+</footer>
+
+<script>
+/* =================== SETTINGS =================== */
+const CONFIG = {
+  // Date & time of the breakfast (Tashkent, +05:00). CHANGE THE DATE.
+  eventDate: "2026-12-26T08:30:00+05:00",
+  // Telegram: registrations are sent to this chat by your bot.
+  // telegramToken  — from @BotFather (use a bot made only for this invitation)
+  // telegramChatId — your group / chat id, e.g. "-1001234567890"
+  telegramToken: "9049756513:AAFRbDrFmh3GerQ3FFOBOaskRVEm_myGRDw",
+  telegramChatId: "157786809",
+  // Map pin — Hilton Tashkent City
+  lat: 41.3164, lon: 69.2482,
+  mapSearch: "Hilton Tashkent City"
+};
+
+/* ---------- date ---------- */
+const ev = new Date(CONFIG.eventDate);
+const tk = new Date(ev.getTime() + (300 + ev.getTimezoneOffset()) * 60000); // Tashkent time
+const monthsGen = ["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
+document.getElementById('dDate').textContent = String(tk.getDate()).padStart(2,'0') + '.' + String(tk.getMonth()+1).padStart(2,'0');
+document.getElementById('heroWhen').innerHTML = tk.getDate() + ' ' + monthsGen[tk.getMonth()] + ' · 8:30<br>Hilton Tashkent City';
+
+const cd = document.getElementById('countdown');
+function tick(){
+  const diff = ev - Date.now();
+  if (diff <= 0){ cd.hidden = true; return; }
+  cd.hidden = false;
+  const s = Math.floor(diff/1000);
+  cdD.textContent = Math.floor(s/86400);
+  cdH.textContent = String(Math.floor(s%86400/3600)).padStart(2,'0');
+  cdM.textContent = String(Math.floor(s%3600/60)).padStart(2,'0');
+  cdS.textContent = String(s%60).padStart(2,'0');
+}
+tick(); setInterval(tick, 1000);
+
+/* ---------- map ---------- */
+const ll = CONFIG.lon + ',' + CONFIG.lat;
+document.getElementById('mapFrame').src = 'https://yandex.ru/map-widget/v1/?ll=' + ll + '&z=16&pt=' + ll + ',pm2dgl&lang=ru_RU';
+document.getElementById('mapLink').href = 'https://yandex.uz/maps/?text=' + encodeURIComponent(CONFIG.mapSearch) + '&ll=' + ll + '&z=16';
+
+/* ---------- loader → hero ---------- */
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hide');
+    document.body.classList.remove('loading');
+    document.body.classList.add('go');
+  }, 1700);
+});
+
+/* ---------- stitched label: measure perimeter ---------- */
+const card = document.getElementById('labelCard');
+function sizeStitch(){
+  const r = card.getBoundingClientRect();
+  card.style.setProperty('--len', ((r.width - 20 + r.height - 20) * 2) + 'px');
+}
+sizeStitch(); addEventListener('resize', sizeStitch);
+
+/* ---------- reveal on scroll ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+}), {threshold:.18});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+/* ---------- segmented attend switch ---------- */
+const seg = document.getElementById('seg');
+seg.addEventListener('change', () => seg.classList.toggle('no', document.getElementById('no').checked));
+
+/* ---------- phone mask +998 XX XXX XX XX ---------- */
+const phone = document.getElementById('phone');
+phone.addEventListener('focus', () => { if (!phone.value) phone.value = '+998 '; });
+phone.addEventListener('input', () => {
+  let d = phone.value.replace(/\D/g,'');
+  if (!d.startsWith('998')) d = '998' + d;
+  d = d.slice(0,12);
+  phone.value = '+' + [d.slice(0,3), d.slice(3,5), d.slice(5,8), d.slice(8,10), d.slice(10,12)].filter(Boolean).join(' ');
+});
+
+/* ---------- submit ---------- */
+const form = document.getElementById('form');
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const name = form.name.value.trim();
+  const okName = name.length >= 2;
+  const okPhone = phone.value.replace(/\D/g,'').length === 12;
+  fName.classList.toggle('bad', !okName);
+  fPhone.classList.toggle('bad', !okPhone);
+  if (!okName || !okPhone) return;
+
+  const yes = form.attend.value === 'yes';
+  const data = { attend: yes ? 'Придёт' : 'Не сможет', name, phone: phone.value, sentAt: new Date().toISOString() };
+  const btn = document.getElementById('send');
+  btn.disabled = true; sendTxt.textContent = 'Отправка…';
+  try {
+    if (CONFIG.telegramToken && CONFIG.telegramChatId) {
+      const text = (yes ? '✅' : '❌') + ' Бизнес-завтрак JCT — 26 декабря\n' +
+        'Участие: ' + data.attend + '\n' +
+        'Имя: ' + name + '\n' +
+        'Телефон: ' + data.phone;
+      const url = 'https://api.telegram.org/bot' + CONFIG.telegramToken + '/sendMessage';
+      const body = new URLSearchParams({ chat_id: CONFIG.telegramChatId, text });
+      let sent = false;
+      try {
+        const r = await fetch(url, { method:'POST', body });
+        const j = await r.json();
+        if (!j.ok) throw new Error(j.description || 'Telegram error');
+        sent = true;
+      } catch (e1) {
+        if (e1 instanceof TypeError) {           // CORS / network quirk: send blind
+          await fetch(url, { method:'POST', mode:'no-cors', body });
+          sent = true;
+        } else throw e1;
+      }
+    }
+    form.style.display = 'none';
+    tTitle.textContent = 'Спасибо, ' + name.split(' ')[0] + '!';
+    tText.textContent = yes ? 'Ваше участие подтверждено. Ждём вас в 8:30 в Hilton Tashkent City.'
+                            : 'Жаль, что вы не сможете прийти. Спасибо, что сообщили.';
+    thanks.classList.add('show');
+  } catch (err) {
+    btn.disabled = false; sendTxt.textContent = 'Отправить';
+    sendTxt.textContent = 'Ошибка — попробовать ещё раз';
+  }
+});
+</script>
+</body>
+</html>
