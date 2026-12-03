@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JCT — Новогодний завтрак</title>
-<meta name="description" content="Новогодний завтрак команды JCT · 26 декабря · 8:30 · Hilton Tashkent City">
-<meta property="og:title" content="Новогодний завтрак команды JCT">
+<title>Новогодний завтрак с JCT</title>
+<meta name="description" content="Новогодний завтрак с JCT · 26 декабря · 8:30 · Hilton Tashkent City">
+<meta property="og:title" content="Новогодний завтрак с JCT 🎄">
 <meta property="og:description" content="26 декабря · 8:30 · Hilton Tashkent City">
 <meta property="og:image" content="https://watermelon-009-0.github.io/jct-invitation/tree.jpg">
 <meta name="theme-color" content="#4a0507">
@@ -238,6 +238,25 @@ footer p{font-family:var(--serif);font-size:13px;letter-spacing:.3em;text-transf
 .btn:active{transform:scale(.97)}
 .btn{transition:transform .15s}
 
+.gift-sound{margin-top:12px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-2);opacity:.85}
+#gift.open .gift-sound{opacity:0;transition:opacity .3s}
+.withjct{font-family:var(--script);font-size:clamp(40px,11vw,58px);color:var(--gold-2);line-height:1;margin-top:6px;transform-origin:center}
+.withjct b{margin-left:.25em;font-family:var(--serif);font-weight:500;font-size:.72em;letter-spacing:.18em;color:var(--gold-2)}
+.go .withjct{animation:up 1.2s .9s cubic-bezier(.2,.7,.2,1) forwards, jiggle 3s 3s ease-in-out infinite}
+@keyframes jiggle{0%,70%,100%{transform:rotate(0) scale(1)}78%{transform:rotate(-6deg) scale(1.08)}86%{transform:rotate(5deg) scale(1.08)}94%{transform:rotate(-2deg) scale(1)}}
+
+/* music button */
+#musicBtn{position:fixed;right:16px;bottom:16px;z-index:40;width:52px;height:52px;border-radius:50%;border:1px solid var(--gold);
+  background:var(--wine);color:var(--gold-2);display:none;place-items:center;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.go #musicBtn{display:grid}
+#musicBtn svg{width:22px;height:22px}
+#musicBtn.playing svg{animation:bop .9s ease-in-out infinite alternate}
+#musicBtn.playing::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(230,201,135,.6);animation:ring 1.8s ease-out infinite}
+#musicBtn .slash{position:absolute;width:30px;height:2px;background:var(--gold-2);transform:rotate(-45deg);display:none}
+#musicBtn:not(.playing) .slash{display:block}
+@keyframes bop{from{transform:rotate(-8deg) translateY(1px)}to{transform:rotate(8deg) translateY(-2px)}}
+@keyframes ring{from{transform:scale(1);opacity:1}to{transform:scale(1.5);opacity:0}}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   #fx{display:none}.up,.rv{opacity:1;transform:none}.tree-g{transform:none}.frame{clip-path:none}#snow{display:none}
@@ -258,9 +277,15 @@ footer p{font-family:var(--serif);font-size:13px;letter-spacing:.3em;text-transf
       <div class="body"></div>
     </div>
     <div class="gift-tap">Откройте подарок</div>
+    <div class="gift-sound">🔊 включите звук</div>
   </div>
 </div>
 <canvas id="fx" aria-hidden="true"></canvas>
+<audio id="bgm" src="music.m4a" preload="auto" loop playsinline></audio>
+<button id="musicBtn" type="button" aria-label="Музыка: выключить" aria-pressed="true">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/></svg>
+  <i class="slash"></i>
+</button>
 
 <!-- HERO -->
 <header class="hero">
@@ -273,7 +298,8 @@ footer p{font-family:var(--serif);font-size:13px;letter-spacing:.3em;text-transf
   <div class="invited up d1">Приглашаем на</div>
   <div class="script up">Новогодний</div>
   <div class="big-serif wave up d3" id="wave">завтрак</div>
-  <p class="intro up d4">Дорогие коллеги! Давайте вместе встретим утро, подведём итоги года и отметим всё, что мы сделали командой.</p>
+  <div class="withjct up d3"><span>с</span> <b>JCT</b></div>
+  <p class="intro up d4">Дорогие коллеги! Устроим праздник с самого утра: вкусный завтрак, музыка, весёлая компания и настоящее новогоднее настроение. Проводим этот год вместе!</p>
   <div class="year up d5" id="year">2026</div>
   <div class="daterow up d5">
     <div id="month">Декабря</div>
@@ -508,7 +534,29 @@ const loop = () => {
 /* ---------- gift box opening ---------- */
 const gift = document.getElementById('gift');
 let opened = false;
+/* ---------- background music (starts at 0:38 of the song) ---------- */
+const bgm = document.getElementById('bgm');
+const musicBtn = document.getElementById('musicBtn');
+bgm.volume = 0.85;
+let wantMusic = true;
+const syncBtn = () => {
+  const on = !bgm.paused;
+  musicBtn.classList.toggle('playing', on);
+  musicBtn.setAttribute('aria-pressed', on);
+  musicBtn.setAttribute('aria-label', on ? 'Музыка: выключить' : 'Музыка: включить');
+};
+const playMusic = () => { if (!wantMusic) return; const p = bgm.play(); if (p) p.then(syncBtn).catch(syncBtn); };
+bgm.addEventListener('play', syncBtn); bgm.addEventListener('pause', syncBtn);
+musicBtn.addEventListener('click', e => {
+  e.stopPropagation();
+  if (bgm.paused){ wantMusic = true; playMusic(); } else { wantMusic = false; bgm.pause(); }
+});
+playMusic();                                        // plays right away where the browser allows it
+['pointerdown','touchstart','keydown'].forEach(t =>   // otherwise on the very first touch
+  addEventListener(t, () => { if (bgm.paused && wantMusic) playMusic(); }, {once:true, capture:true}));
+
 const openGift = () => {
+  playMusic();
   if (opened) return; opened = true;
   gift.classList.add('open');
   const r = gift.querySelector('.box').getBoundingClientRect();
@@ -577,7 +625,7 @@ form.addEventListener('submit', async e => {
   btn.disabled = true; sendTxt.textContent = 'Отправка…';
   try {
     if (CONFIG.telegramToken && CONFIG.telegramChatId){
-      const text = (yes ? '✅' : '❌') + ' Новогодний завтрак JCT — 26 декабря\n' +
+      const text = (yes ? '✅' : '❌') + ' Новогодний завтрак с JCT — 26 декабря\n' +
         'Участие: ' + (yes ? 'Придёт' : 'Не сможет') + '\n' +
         'Имя: ' + name + '\n' +
         'Телефон: ' + phone.value;
@@ -595,7 +643,7 @@ form.addEventListener('submit', async e => {
     form.style.display = 'none';
     document.getElementById('tTitle').textContent = 'Спасибо, ' + name.split(' ')[0] + '!';
     document.getElementById('tText').textContent = yes
-      ? 'Ждём вас 26 декабря в 8:30 в Hilton Tashkent City.'
+      ? 'Ждём вас 26 декабря в 8:30 в Hilton Tashkent City. Будет весело!'
       : 'Жаль, что не получится. Спасибо, что предупредили!';
     document.getElementById('thanks').classList.add('show');
     if (yes){ const r = btn.getBoundingClientRect(); burst(innerWidth / 2, Math.max(80, r.top - 60), 180, 1.1); }
