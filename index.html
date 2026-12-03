@@ -238,24 +238,42 @@ footer p{font-family:var(--serif);font-size:13px;letter-spacing:.3em;text-transf
 .btn:active{transform:scale(.97)}
 .btn{transition:transform .15s}
 
-.gift-sound{margin-top:12px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-2);opacity:.85}
-#gift.open .gift-sound{opacity:0;transition:opacity .3s}
+.gift-sound{display:inline-flex;align-items:center;gap:14px;margin-top:26px;padding:14px 22px 14px 16px;border-radius:40px;text-align:left;
+  background:var(--gold-2);color:var(--wine);box-shadow:0 0 0 0 rgba(230,201,135,.7);animation:soundPulse 1.6s ease-out infinite}
+.gift-sound .spk{width:34px;height:34px;flex:none}
+.gift-sound .spk .w{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;animation:wave 1.2s ease-in-out infinite}
+.gift-sound .spk .w2{animation-delay:.25s}.gift-sound .spk .w3{animation-delay:.5s}
+.gift-sound b{display:block;font-family:var(--sans);font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.gift-sound small{display:block;font-size:12.5px;margin-top:2px;opacity:.85}
+@keyframes soundPulse{0%{box-shadow:0 0 0 0 rgba(230,201,135,.7)}100%{box-shadow:0 0 0 22px rgba(230,201,135,0)}}
+@keyframes wave{0%,100%{opacity:.2}50%{opacity:1}}
+#gift.open .gift-sound{opacity:0;transition:opacity .3s;animation:none}
 .withjct{font-family:var(--script);font-size:clamp(40px,11vw,58px);color:var(--gold-2);line-height:1;margin-top:6px;transform-origin:center}
 .withjct b{margin-left:.25em;font-family:var(--serif);font-weight:500;font-size:.72em;letter-spacing:.18em;color:var(--gold-2)}
 .go .withjct{animation:up 1.2s .9s cubic-bezier(.2,.7,.2,1) forwards, jiggle 3s 3s ease-in-out infinite}
 @keyframes jiggle{0%,70%,100%{transform:rotate(0) scale(1)}78%{transform:rotate(-6deg) scale(1.08)}86%{transform:rotate(5deg) scale(1.08)}94%{transform:rotate(-2deg) scale(1)}}
 
 /* music button */
-#musicBtn{position:fixed;right:16px;bottom:16px;z-index:40;width:52px;height:52px;border-radius:50%;border:1px solid var(--gold);
-  background:var(--wine);color:var(--gold-2);display:none;place-items:center;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35)}
-.go #musicBtn{display:grid}
-#musicBtn svg{width:22px;height:22px}
-#musicBtn.playing svg{animation:bop .9s ease-in-out infinite alternate}
-#musicBtn.playing::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(230,201,135,.6);animation:ring 1.8s ease-out infinite}
-#musicBtn .slash{position:absolute;width:30px;height:2px;background:var(--gold-2);transform:rotate(-45deg);display:none}
-#musicBtn:not(.playing) .slash{display:block}
-@keyframes bop{from{transform:rotate(-8deg) translateY(1px)}to{transform:rotate(8deg) translateY(-2px)}}
-@keyframes ring{from{transform:scale(1);opacity:1}to{transform:scale(1.5);opacity:0}}
+#musicBtn{position:fixed;right:14px;bottom:16px;z-index:40;display:none;align-items:center;gap:10px;height:52px;padding:0 20px 0 16px;border-radius:30px;
+  border:1px solid var(--gold);cursor:pointer;font-family:var(--sans);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  box-shadow:0 10px 28px rgba(0,0,0,.4);transition:background .3s,color .3s;white-space:nowrap}
+.go #musicBtn{display:flex}
+#musicBtn .eq{display:flex;align-items:flex-end;gap:3px;height:18px}
+#musicBtn .eq i{width:3px;height:100%;background:currentColor;border-radius:2px;transform-origin:bottom;transform:scaleY(.3)}
+#musicBtn .off-ic{font-size:18px;line-height:1;display:none}
+/* playing: calm wine pill with dancing bars */
+#musicBtn.playing{background:var(--wine);color:var(--gold-2)}
+#musicBtn.playing .eq i{animation:eq .8s ease-in-out infinite alternate}
+#musicBtn.playing .eq i:nth-child(2){animation-delay:.2s}#musicBtn.playing .eq i:nth-child(3){animation-delay:.4s}#musicBtn.playing .eq i:nth-child(4){animation-delay:.1s}
+/* not playing: bright gold, bouncing, impossible to miss */
+#musicBtn:not(.playing){background:var(--gold-2);color:var(--wine);right:50%;transform:translateX(50%);height:58px;padding:0 26px;font-size:15px;
+  animation:nudge 1.8s ease-in-out infinite}
+#musicBtn:not(.playing)::after{content:"";position:absolute;inset:-4px;border-radius:34px;border:2px solid var(--gold-2);animation:ring 1.6s ease-out infinite}
+#musicBtn:not(.playing) .eq{display:none}
+#musicBtn:not(.playing) .off-ic{display:block}
+@keyframes eq{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+@keyframes nudge{0%,60%,100%{transform:translateX(50%) translateY(0)}70%{transform:translateX(50%) translateY(-8px)}80%{transform:translateX(50%) translateY(0)}90%{transform:translateX(50%) translateY(-4px)}}
+@keyframes ring{from{transform:scale(1);opacity:1}to{transform:scale(1.25);opacity:0}}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -277,14 +295,18 @@ footer p{font-family:var(--serif);font-size:13px;letter-spacing:.3em;text-transf
       <div class="body"></div>
     </div>
     <div class="gift-tap">Откройте подарок</div>
-    <div class="gift-sound">🔊 включите звук</div>
+    <div class="gift-sound">
+      <svg class="spk" viewBox="0 0 34 34" aria-hidden="true"><path d="M5 13h6l8-6v20l-8-6H5z" fill="currentColor"/>
+        <path class="w" d="M23 13a5 5 0 0 1 0 8"/><path class="w w2" d="M26 10a9 9 0 0 1 0 14"/><path class="w w3" d="M29 7a13 13 0 0 1 0 20"/></svg>
+      <span><b>Включите звук</b><small>Приглашение с музыкой 🎶</small></span>
+    </div>
   </div>
 </div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <audio id="bgm" src="music.m4a" preload="auto" loop playsinline></audio>
-<button id="musicBtn" type="button" aria-label="Музыка: выключить" aria-pressed="true">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/></svg>
-  <i class="slash"></i>
+<button id="musicBtn" type="button" aria-pressed="true">
+  <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="off-ic" aria-hidden="true">🔇</span>
+  <span id="musicTxt">Музыка</span>
 </button>
 
 <!-- HERO -->
@@ -544,6 +566,7 @@ const syncBtn = () => {
   musicBtn.classList.toggle('playing', on);
   musicBtn.setAttribute('aria-pressed', on);
   musicBtn.setAttribute('aria-label', on ? 'Музыка: выключить' : 'Музыка: включить');
+  document.getElementById('musicTxt').textContent = on ? 'Музыка' : 'Включить музыку';
 };
 const playMusic = () => { if (!wantMusic) return; const p = bgm.play(); if (p) p.then(syncBtn).catch(syncBtn); };
 bgm.addEventListener('play', syncBtn); bgm.addEventListener('pause', syncBtn);
